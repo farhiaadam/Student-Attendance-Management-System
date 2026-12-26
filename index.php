@@ -1,112 +1,44 @@
-
 <?php
-// Connect to the database
-require_once "config/db.php";
+require_once __DIR__ . "/includes/connection.php";
 
-// Get total number of students
-$studentsQuery = "SELECT COUNT(*) AS total FROM students";
-$studentsResult = $conn->query($studentsQuery);
-$students = $studentsResult->fetch_assoc()['total'];
+function e($text) { return htmlspecialchars((string) $text, ENT_QUOTES, "UTF-8"); }
 
-// Get total number of classes
-$classesQuery = "SELECT COUNT(*) AS total FROM classes";
-$classesResult = $conn->query($classesQuery);
-$classes = $classesResult->fetch_assoc()['total'];
-
-// Get total number of courses
-$coursesQuery = "SELECT COUNT(*) AS total FROM courses";
-$coursesResult = $conn->query($coursesQuery);
-$courses = $coursesResult->fetch_assoc()['total'];
-
-// Get total number of departments
-$departmentsQuery = "SELECT COUNT(*) AS total FROM departments";
-$departmentsResult = $conn->query($departmentsQuery);
-$departments = $departmentsResult->fetch_assoc()['total'];
+// Group rows by section / U qaybi section
+$site = ["header"=>[], "nav"=>[], "sidebar"=>[], "content"=>[], "footer"=>[]];
+foreach ($conn->query("SELECT * FROM pages ORDER BY page_id") as $row) {
+    $site[$row["section"]][] = $row;
+}
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Management System</title>
-
-    <!-- External CSS -->
+    <title><?= e($site["header"][0]["title"] ?? "Home") ?></title>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
-
 <body>
-
-    <!-- Header -->
     <header>
-        <h1>Student Management System</h1>
-        <p>Manage Students, Classes and Courses Easily</p>
+        <?php foreach ($site["header"] as $row): ?><h1><?= e($row["title"]) ?></h1><?php endforeach; ?>
     </header>
-
-    <!-- Navigation -->
     <nav>
-        <a href="index.php">Home</a>
-        <a href="#">About</a>
-        <a href="#">Contact</a>
-        <a href="#">Login</a>
-        <a href="#">Register</a>
+        <?php foreach ($site["nav"] as $row): ?><a href="<?= e($row["content"]) ?>"><?= e($row["title"]) ?></a><?php endforeach; ?>
     </nav>
-
-    <!-- Main Layout -->
-    <div class="container">
-
-        <!-- Sidebar -->
+    <div class="layout">
         <aside>
-            <h3>Quick Menu</h3>
-            <a href="#">Dashboard</a>
-            <a href="#">Students</a>
-            <a href="#">Classes</a>
-            <a href="#">Courses</a>
-            <a href="#">Departments</a>
+            <?php foreach ($site["sidebar"] as $row): ?><a href="<?= e($row["content"]) ?>"><?= e($row["title"]) ?></a><?php endforeach; ?>
         </aside>
-
-        <!-- Main Content -->
         <main>
-            <h2>Welcome to Our Student Management System</h2>
-
-            <p>
-                This system helps manage student information,
-                classes, courses and departments efficiently.
-            </p>
-
-            <h2>System Overview</h2>
-
-            <div class="cards">
-
-                <div class="card">
-                    <h3>Total Students</h3>
-                    <p><?php echo $students; ?></p>
-                </div>
-
-                <div class="card">
-                    <h3>Total Classes</h3>
-                    <p><?php echo $classes; ?></p>
-                </div>
-
-                <div class="card">
-                    <h3>Total Courses</h3>
-                    <p><?php echo $courses; ?></p>
-                </div>
-
-                <div class="card">
-                    <h3>Departments</h3>
-                    <p><?php echo $departments; ?></p>
-                </div>
-
-            </div>
+            <?php foreach ($site["content"] as $row): ?>
+                <section class="card">
+                    <h2><?= e($row["title"]) ?></h2>
+                    <p><?= nl2br(e($row["content"])) ?></p>
+                </section>
+            <?php endforeach; ?>
         </main>
-
     </div>
-
-    <!-- Footer -->
     <footer>
-        <p>&copy; 2026 Student Management System. All Rights Reserved.</p>
+        <?php foreach ($site["footer"] as $row): ?><p><?= e($row["title"]) ?></p><?php endforeach; ?>
     </footer>
-
 </body>
 </html>
