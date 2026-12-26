@@ -12,7 +12,12 @@ if (empty($_SESSION["user_id"]) || $_SESSION["user_type"] !== "student") {
 
 function e($text) { return htmlspecialchars((string) $text, ENT_QUOTES, "UTF-8"); }
 
-$user = mysqli_execute_query($conn, "SELECT first_name FROM users WHERE user_id = ?", [$_SESSION["user_id"]])->fetch_assoc();
+$user = mysqli_execute_query($conn, "SELECT first_name, profile_picture FROM users WHERE user_id = ?", [$_SESSION["user_id"]])->fetch_assoc();
+$name = $user["first_name"] ?? $_SESSION["username"];
+
+// Picture / Sawirka
+$file = basename($user["profile_picture"] ?? "");
+$hasPicture = $file !== "" && is_file(__DIR__ . "/../../assets/uploads/download.jpeg" . $file);
 
 $cards = [
     ["👤", "Profile", "View your profile"],
@@ -38,7 +43,11 @@ $cards = [
   header { background: linear-gradient(135deg, #ff6f9f, #7c5cff); color: #fff; padding: 30px 20px 60px;
            border-radius: 0 0 30px 30px; }
   .wrap { max-width: 800px; margin: auto; }
-  header a { float: right; color: #fff; text-decoration: none; border: 1px solid #fff; padding: 8px 14px; border-radius: 8px; }
+  .top { display: flex; align-items: center; gap: 16px; }
+  .avatar { width: 75px; height: 75px; border-radius: 50%; border: 3px solid #fff; object-fit: cover;
+            display: flex; align-items: center; justify-content: center; font-size: 32px;
+            background: #fff; color: #7c5cff; flex-shrink: 0; }
+  .top a { margin-left: auto; color: #fff; text-decoration: none; border: 1px solid #fff; padding: 8px 14px; border-radius: 8px; }
   #search { display: block; width: 100%; margin-top: -25px; padding: 15px 20px; border: 0; border-radius: 14px;
             box-shadow: 0 5px 20px rgba(0,0,0,.12); font-size: 15px; }
   main { padding: 0 20px 30px; }
@@ -48,14 +57,23 @@ $cards = [
   .item span { font-size: 30px; }
   .item b { display: block; margin-top: 10px; }
   .item small { color: #777; }
+  .item[onclick] { cursor: pointer; }
+  .item[onclick]:hover { outline: 2px solid #7c5cff; }
 </style>
 </head>
 <body>
   <header>
-    <div class="wrap">
+    <div class="wrap top">
+      <?php if ($hasPicture): ?>
+        <img class="avatar" src="../../assets/uploads/<?= e($file) ?>" alt="Student picture">
+      <?php else: ?>
+        <div class="avatar"><?= e(strtoupper(substr($name, 0, 1))) ?></div>
+      <?php endif; ?>
+      <div>
+        <h1>Student Portal</h1>
+        <p>Hello, <?= e($name) ?> 👋</p>
+      </div>
       <a href="../logout.php">Logout</a>
-      <h1>Student Portal</h1>
-      <p>Hello, <?= e($user["first_name"] ?? $_SESSION["username"]) ?> 👋</p>
     </div>
   </header>
   <main class="wrap">
@@ -63,7 +81,9 @@ $cards = [
     <h3>Quick Access</h3>
     <div class="grid">
       <?php foreach ($cards as [$icon, $title, $text]): ?>
-        <div class="item"><span><?= $icon ?></span><b><?= $title ?></b><small><?= $text ?></small></div>
+        <div class="item" <?php if ($title === "Attendance"): ?>onclick="location.href='attendance.php'"<?php endif; ?>>
+          <span><?= $icon ?></span><b><?= $title ?></b><small><?= $text ?></small>
+        </div>
       <?php endforeach; ?>
     </div>
   </main>
