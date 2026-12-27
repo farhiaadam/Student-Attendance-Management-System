@@ -103,7 +103,7 @@ $icons = ['users' => '👥', 'departments' => '🏫', 'classes' => '📚', 'stud
 <nav>
     <strong>Attendance System</strong>
     <a href="index.php">🏠 Dashboard</a>
-    <a href="manage_users.php">👥 Users</a>
+    <a href="courses.php">📘 Courses</a>
     <a href="logout.php">🚪 Logout</a>
 </nav>
 <main>
