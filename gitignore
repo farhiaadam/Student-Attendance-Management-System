@@ -1,8 +1,0 @@
-# Uploaded profile pictures
-uploads/profiles/*
-
-# Temporary test file
-test_connection.php
-
-# Environment and secret files
-.env
