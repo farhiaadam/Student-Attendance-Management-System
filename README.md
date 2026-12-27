@@ -123,4 +123,4 @@ We would like to express our appreciation to our lecturer for the guidance and k
 
 ---
 
-**Developed as a group academic project for Jamhuriya University of Science and Technology.**
+**Developed as a group academic project for Jamhuriya University of Science and 
