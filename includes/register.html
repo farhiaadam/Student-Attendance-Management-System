@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="register">
+  <div class="box">
+    <h2>Register</h2>
+    <p class="sub">Student Attendance System</p>
+    <p id="msg"></p>
+
+    <form class="auth" data-action="register">
+      <label>ID <input placeholder="Auto" disabled></label>
+      <input name="first_name" placeholder="First name" required>
+      <input name="last_name" placeholder="Last name" required>
+      <input name="username" placeholder="Username (student number)" required>
+      <input name="phone" placeholder="Phone" pattern="[0-9+]{7,15}" required>
+      <input name="email" type="email" placeholder="Email" required>
+      <input name="password" type="password" placeholder="Password" minlength="6" required>
+      <label>Sex
+        <select name="sex" required><option value="">Choose</option><option>Male</option><option>Female</option></select>
+      </label>
+      <label>User type
+        <select name="user_type"><option value="student">Student</option><option value="teacher">Teacher</option></select>
+      </label>
+      <label>Status
+        <select name="status"><option>not active</option></select>
+      </label>
+      <label>Faculty / Department
+        <select name="department_id" id="department" required><option value="">Choose</option></select>
+      </label>
+      <label id="semesterBox">Semester
+        <select name="semester" id="semester" required>
+          <option value="">Choose</option>
+          <option>1</option><option>2</option><option>3</option><option>4</option>
+          <option>5</option><option>6</option><option>7</option><option>8</option>
+        </select>
+      </label>
+      <label>Picture <input name="picture" type="file" accept="image/png,image/jpeg" required></label>
+      <div class="row">
+        <button type="reset" class="gray">Reset</button>
+        <button>Submit</button>
+      </div>
+    </form>
+
+    <p class="links"><a href="login.html">Back to login</a></p>
+  </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    // Waaxaha ka keen database-ka / Load departments
+    $.post('api/auth.php', { action: 'departments' }, function (res) {
+      res.data.forEach(d => $('#department').append($('<option>').val(d.id).text(d.faculty + ' - ' + d.name)));
+    }, 'json');
+
+    // Semester ardayga oo keliya / Semester is for students only
+    function toggleSemester() {
+      const student = $('[name=user_type]').val() === 'student';
+      $('#semesterBox').toggle(student);
+      $('#semester').prop('disabled', !student);
+    }
+    $('[name=user_type]').on('change', toggleSemester);
+    $('.auth').on('reset', () => setTimeout(toggleSemester));
+
+    // AJAX: u dir foomka api/auth.php / Send the form
+    $('.auth').on('submit', function (e) {
+      e.preventDefault();
+      const form = this;
+      const data = new FormData(form);   // sawirka wuu qaadaa / includes picture
+      data.append('action', 'register');
+
+      $.ajax({
+        url: 'api/auth.php',
+        method: 'POST',
+        data: data,
+        processData: false,   // loo baahan yahay file upload
+        contentType: false,
+        dataType: 'json'
+      }).done(function (res) {
+        $('#msg').text(res.message).toggleClass('ok', res.status);
+        if (res.status) form.reset();
+      }).fail(function () {
+        $('#msg').text('Cannot reach the server');
+      });
+    });
+  </script>
+
+</body>
+</html>

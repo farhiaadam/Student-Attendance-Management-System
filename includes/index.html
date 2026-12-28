@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Home</title>
+  <script>
+    // The home page is index.php. Old links to index.html are sent there.
+    location.replace('index.php' + location.search + location.hash);
+  </script>
+</head>
+<body>
+  <p><a href="index.php">Go to the home page</a></p>
+</body>
+</html>
