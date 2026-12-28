@@ -97,9 +97,6 @@ student_management_system/
 ├── register.php
 ├── logout.php
 └── README.md
-```
-
-*Note: The project structure may be updated as development progresses.*
 
 ## Group Members
 
@@ -121,6 +118,6 @@ December 30, 2026
 
 We would like to express our appreciation to our lecturer for the guidance and knowledge provided throughout this project. This project is an opportunity to apply our practical knowledge of PHP, MySQL, and web development.
 
----
+
 
 **Developed as a group academic project for Jamhuriya University of Science and Technology

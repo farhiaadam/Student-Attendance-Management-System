@@ -10,7 +10,7 @@ if (($_SESSION['user_type'] ?? '') !== 'student') {
 }
 function e($text) { return htmlspecialchars((string) $text, ENT_QUOTES, 'UTF-8'); }
 
-// Only this student / Ardaygan oo keliya
+// Only this student 
 $rows = mysqli_execute_query($conn,
     'SELECT att_date, status FROM simple_attendance WHERE student_id = ? ORDER BY att_date DESC',
     [$_SESSION['user_id']])->fetch_all(MYSQLI_ASSOC);
@@ -79,7 +79,7 @@ $pie = $total
     </table>
 </main>
 <script>
-  // Refresh when you return to the page / Cusbooneysii markaad ku soo noqoto
+  // Refresh when you return to the page 
   document.addEventListener("visibilitychange", () => { if (!document.hidden) location.reload(); });
 </script>
 </body>

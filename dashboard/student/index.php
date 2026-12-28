@@ -4,7 +4,7 @@ ob_start();
 require_once __DIR__ . "/../../includes/connection.php";
 ob_end_clean();
 
-// Students only / Arday oo keliya
+// Students only / 
 if (empty($_SESSION["user_id"]) || $_SESSION["user_type"] !== "student") {
     header("Location: ../../login.php");
     exit;
@@ -15,7 +15,7 @@ function e($text) { return htmlspecialchars((string) $text, ENT_QUOTES, "UTF-8")
 $user = mysqli_execute_query($conn, "SELECT first_name, profile_picture FROM users WHERE user_id = ?", [$_SESSION["user_id"]])->fetch_assoc();
 $name = $user["first_name"] ?? $_SESSION["username"];
 
-// Picture / Sawirka
+// Picture 
 $file = basename($user["profile_picture"] ?? "");
 $hasPicture = $file !== "" && is_file(__DIR__ . "/../../assets/uploads/download.jpeg" . $file);
 
