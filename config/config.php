@@ -30,7 +30,7 @@ set_exception_handler(function ($e) {
 
 // Connect to the MySQL database and use UTF-8
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-$conn = new mysqli('localhost', 'root', 'salwa2005', 'university_attendance');
+$conn = new mysqli('localhost', 'root', '', 'university_attendance');
 $conn->set_charset('utf8mb4');
 
 // Read one POST value and escape it to prevent SQL injection
