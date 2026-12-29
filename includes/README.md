@@ -31,7 +31,7 @@ INSTALLATION
 2. Copy the folder to C:\xampp\htdocs\StudentAttendance
 3. Import database/university_attendance.sql in phpMyAdmin.
 4. Set your MySQL password in config/config.php
-5. Open http://localhost/StudentAttendance/
+5. Open http://localhost/Student-Attendance-Management-System/
 
 ADMIN LOGIN
 
