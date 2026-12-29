@@ -10,34 +10,7 @@
 CREATE DATABASE IF NOT EXISTS university_attendance;
 USE university_attendance;
 
-CREATE TABLE IF NOT EXISTS users (
-    id INT(11) NOT NULL AUTO_INCREMENT,
-    first_name VARCHAR(50) NOT NULL,
-    last_name VARCHAR(50) NOT NULL,
-    sex ENUM('Male','Female') NOT NULL,
-    username VARCHAR(50) NOT NULL,
-    password VARCHAR(255) NOT NULL,
-    phone VARCHAR(20) NOT NULL,
-    email VARCHAR(100) NOT NULL,
-    picture VARCHAR(255) DEFAULT '',
-    user_type ENUM('admin','teacher','student')
-        NOT NULL DEFAULT 'student',
-    status ENUM('active','not active')
-        NOT NULL DEFAULT 'not active',
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    last_login DATETIME DEFAULT NULL,
-    last_activity DATETIME DEFAULT NULL,
 
-    PRIMARY KEY (id),
-    UNIQUE KEY unique_username (username),
-    UNIQUE KEY unique_email (email)
-) ENGINE=InnoDB
-DEFAULT CHARSET=utf8mb4
-COLLATE=utf8mb4_general_ci;
-
-SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
-START TRANSACTION;
-SET time_zone = "+00:00";
 
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
