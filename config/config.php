@@ -24,7 +24,8 @@ function respond($status, $message = '', $data = null, $code = 200) {
 // Turn any uncaught error into a friendly JSON message
 set_exception_handler(function ($e) {
     $errors = [1062 => 'This record already exists', 1451 => 'Record is used by other data, delete that first'];
-    respond(false, $errors[$e->getCode()] ?? 'Server or database error');
+    // KU MEEL GAAR: tus error-ka dhabta ah / TEMPORARY: show the real error
+    respond(false, $errors[$e->getCode()] ?? $e->getMessage());
 });
 
 // Connect to the MySQL database and use UTF-8
