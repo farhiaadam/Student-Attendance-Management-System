@@ -10,6 +10,7 @@ GROUP 19 MEMBERS
 Leader: Abdikhani Muhudiin ali - C1230467
 Member: Farhia Adam Mohamed - c1231156
 Member: Muno Abdullahi Mohamed - C1230590
+Member: Mohamed abdi Aadan - C1230608
 
 Project Description
 
