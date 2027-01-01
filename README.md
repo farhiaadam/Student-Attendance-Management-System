@@ -37,6 +37,8 @@ INSTALLATION
 4. Set your MySQL password in config/config.php
 5. Open http://localhost/Student-Attendance-Management-System/
 
+Some of us use Gemini AI, while others use ChatGPT
+
 ADMIN LOGIN
 
 Username: admin
